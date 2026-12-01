@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasantía Académica - Ingeniería Electrónica | UD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ud-red-primary: #8b1313;
+            --ud-red-dark: #5e0b0b;
+            --ud-red-light: #fdf2f2;
+            --bg-page: #f3f5f8;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-card: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Barra Superior Institucional */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-card);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-bar img {
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Hero Banner estilo Trámites y Procedimientos */
+        .hero {
+            background: linear-gradient(135deg, var(--ud-red-dark) 0%, var(--ud-red-primary) 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 64px 20px 84px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 28px;
+            font-size: 0.95rem;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: var(--ud-red-primary);
+            padding: 10px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            padding: 10px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Contenedor Principal y Tarjetas */
+        .container {
+            max-width: 920px;
+            margin: -42px auto 40px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-card);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-header .icon {
+            font-size: 1.5rem;
+        }
+
+        .card-header h2 {
+            color: var(--ud-red-primary);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .card-intro {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        /* Listas */
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .info-list li span.bullet-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .note-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background-color: var(--ud-red-light);
+            border-left: 4px solid var(--ud-red-primary);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Enlaces de descarga de formatos */
+        .download-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .download-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background-color: #f9fafb;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .download-item:hover {
+            border-color: var(--ud-red-primary);
+            background-color: var(--ud-red-light);
+            color: var(--ud-red-primary);
+        }
+
+        /* Tarjeta de Contacto Inferior */
+        .contact-card {
+            background: linear-gradient(135deg, var(--ud-red-dark) 0%, var(--ud-red-primary) 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 40px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(139, 19, 19, 0.2);
+        }
+
+        .contact-card h2 {
+            font-size: 1.65rem;
+            margin-bottom: 6px;
+        }
+
+        .contact-card p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .contact-pills {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .pill {
+            background-color: #ffffff;
+            color: var(--ud-red-dark);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .phone-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 20px 36px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <header class="top-bar">
+        <div class="logo-area">
+            <!-- Ajusta la ruta a tu logo.png en la raíz del repo -->
+            <img src="../logo.png" alt="Logo Universidad Distrital Francisco José de Caldas">
+        </div>
+        <div class="breadcrumb">
+            Ingeniería Electrónica / Pasantía Académica
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="hero-subtitle">INGENIERÍA ELECTRÓNICA</div>
+        <h1>Pasantía Académica</h1>
+        <p>
+            Conoce los lineamientos, requisitos académicos, documentación inicial y formatos oficiales para desarrollar tu modalidad de grado en modalidad de pasantía.
+        </p>
+        <div class="hero-buttons">
+            <a href="#requisitos" class="btn-white">Ver Requisitos</a>
+            <a href="../index.html" class="btn-outline">Página Principal</a>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+
+        <!-- 1. Consideraciones Generales -->
+        <article class="card" id="consideraciones">
+            <div class="card-header">
+                <span class="icon">⚠️</span>
+                <h2>Consideraciones Generales</h2>
+            </div>
+            <ul class="info-list">
+                <li><span class="bullet-icon">📌</span><span>Desarrollas una <strong>Pasantía (modalidad de trabajo de grado)</strong>, no una práctica académica.</span></li>
+                <li><span class="bullet-icon">🔬</span><span>Aplica para estudiantes del Proyecto Curricular de <strong>Ingeniería Electrónica</strong>.</span></li>
+                <li><span class="bullet-icon">❌</span><span><strong>No se exige convenio</strong> previo entre la empresa y la Universidad.</span></li>
+                <li><span class="bullet-icon">✅</span><span>La empresa debe estar <strong>legalmente constituida</strong> (Cámara de Comercio vigente).</span></li>
+                <li><span class="bullet-icon">✔️</span><span>Se permite contrato de aprendizaje, pero <strong>no bajo modalidad SENA</strong>.</span></li>
+            </ul>
+        </article>
+
+        <!-- 2. Requisitos Académicos -->
+        <article class="card" id="requisitos">
+            <div class="card-header">
+                <span class="icon">📚</span>
+                <h2>Requisitos Académicos</h2>
+            </div>
+            <ul class="info-list">
+                <li><span class="bullet-icon">✅</span><span>Estar matriculado y en <strong>estado activo</strong> en Ingeniería Electrónica.</span></li>
+                <li><span class="bullet-icon">✅</span><span>Tener aprobado mínimo el <strong>70% de los créditos</strong> del plan de estudios.</span></li>
+            </ul>
+        </article>
+
+        <!-- 3. ¿Cómo encontrar empresa? -->
+        <article class="card">
+            <div class="card-header">
+                <span class="icon">🔍</span>
+                <h2>¿Cómo encontrar empresa?</h2>
+            </div>
+            <ul class="info-list">
+                <li><span class="bullet-icon">📩</span><span>Revisa las convocatorias de pasantías enviadas al correo institucional o canales del Proyecto Curricular.</span></li>
+                <li><span class="bullet-icon">🏢</span><span>Postúlate directamente en empresas del sector tecnológico, industrial o de telecomunicaciones.</span></li>
+                <li><span class="bullet-icon">🎓</span><span>Consulta disponibilidad y orientación con la Coordinación de Ingeniería Electrónica.</span></li>
+            </ul>
+        </article>
+
+        <!-- 4. Carta de Presentación -->
+        <article class="card">
+            <div class="card-header">
+                <span class="icon">📨</span>
+                <h2>Carta de Presentación (si es requerida)</h2>
+            </div>
+            <p class="card-intro">Envía los siguientes documentos al correo de la oficina / Proyecto Curricular:</p>
+            <ul class="info-list">
+                <li><span class="bullet-icon">📄</span><span>Sábana de notas (certificado interno descargado de Cóndor).</span></li>
+                <li><span class="bullet-icon">💳</span><span>Histórico de pagos (debes encontrarte activo).</span></li>
+                <li><span class="bullet-icon">🏢</span><span>Datos de la empresa: razón social, dirección, nombre completo y cargo del destinatario.</span></li>
+            </ul>
+        </article>
+
+        <!-- 5. Documentos Iniciales -->
+        <article class="card">
+            <div class="card-header">
+                <span class="icon">🛠️</span>
+                <h2>Documentos Iniciales</h2>
+            </div>
+            <p class="card-intro">Envía por correo institucional los siguientes soportes:</p>
+            <ul class="info-list">
+                <li><span class="bullet-icon">📄</span><span>Anteproyecto de pasantía (en formato oficial).</span></li>
+                <li><span class="bullet-icon">🤝</span><span>Acuerdo de voluntades (firmado por la empresa y el estudiante).</span></li>
+                <li><span class="bullet-icon">🛡️</span><span>Certificado de afiliación a la ARL o carta de compromiso escrito.</span></li>
+                <li><span class="bullet-icon">👨‍🏫</span><span>Firma del docente director interno en los formatos de solicitud.</span></li>
+                <li><span class="bullet-icon">👔</span><span>Carta de designación del director externo por parte de la empresa.</span></li>
+                <li><span class="bullet-icon">📋</span><span>Hoja de vida del director externo.</span></li>
+                <li><span class="bullet-icon">📄</span><span>Sábana de notas actualizada.</span></li>
+                <li><span class="bullet-icon">💳</span><span>Histórico de pagos.</span></li>
+                <li><span class="bullet-icon">✍️</span><span>Formato de solicitud de aprobación del anteproyecto (firmado).</span></li>
+                <li><span class="bullet-icon">🏢</span><span>Certificado de existencia y representación legal (Cámara de Comercio, si es empresa privada).</span></li>
+            </ul>
+            <div class="note-box">
+                <span>🟢 <strong>Trámite:</strong> La documentación se revisa y se remite al Consejo Curricular de Ingeniería Electrónica para su aprobación.</span>
+                <span>📅 <strong>Fechas:</strong> Todo el proceso se rige estrictamente por el calendario académico vigente.</span>
+            </div>
+        </article>
+
+        <!-- 6. Finalización de la Pasantía -->
+        <article class="card">
+            <div class="card-header">
+                <span class="icon">🏁</span>
+                <h2>Finalización de la Pasantía</h2>
+            </div>
+            <p class="card-intro">Entrega en un solo archivo PDF:</p>
+            <ul class="info-list">
+                <li><span class="bullet-icon">📑</span><span>Dos (2) actas de seguimiento (firmadas por el estudiante y el director interno).</span></li>
+                <li><span class="bullet-icon">🗓️</span><span>Solicitud de fecha de socialización (formato oficial firmado).</span></li>
+                <li><span class="bullet-icon">🏅</span><span>Certificado de cumplimiento de <strong>384 horas</strong> expedido por la empresa.</span></li>
+                <li><span class="bullet-icon">📊</span><span>Concepto evaluativo del director externo.</span></li>
+            </ul>
+            <div class="note-box">
+                <span>🟢 Si todo está en orden, se tramita el Paz y Salvo correspondiente ante el Proyecto Curricular.</span>
+                <span>📞 Contacta a la Coordinación de Ingeniería Electrónica para confirmar requisitos adicionales y fecha de sustentación.</span>
+            </div>
+        </article>
+
+        <!-- 7. Documentos y Formatos -->
+        <article class="card" id="formatos">
+            <div class="card-header">
+                <span class="icon">📥</span>
+                <h2>Documentos y Formatos</h2>
+            </div>
+            <p class="card-intro">Da clic en el nombre del archivo para descargarlo:</p>
+            <div class="download-list">
+                <a href="formatos/Acuerdo_de_Voluntades.docx" class="download-item" download>📄 Acuerdo de Voluntades</a>
+                <a href="formatos/Formato_Acta_Seguimiento.docx" class="download-item" download>📄 Formato Acta de Seguimiento</a>
+                <a href="formatos/Formato_Inscripcion_Anteproyectos.docx" class="download-item" download>📄 Formato Inscripción Anteproyectos de Grado</a>
+                <a href="formatos/Formato_Solicitar_Socializacion.docx" class="download-item" download>📄 Formato para Solicitar Socialización</a>
+                <a href="formatos/Formato_Solicitud_Aprobacion_Anteproyecto.docx" class="download-item" download>📄 Formato Solicitud Aprobación Anteproyecto</a>
+            </div>
+        </article>
+
+        <!-- 8. Tarjeta de Contacto -->
+        <section class="contact-card">
+            <h2>¿Tienes una pregunta?</h2>
+            <p>Contáctanos en el Proyecto Curricular de Ingeniería Electrónica</p>
+            <div class="contact-pills">
+                <!-- Reemplaza por el correo oficial de Ingeniería Electrónica -->
+                <a href="mailto:ingelectronica@udistrital.edu.co" class="pill">
+                    ✉️ ingelectronica@udistrital.edu.co
+                </a>
+                <div style="font-size: 0.9rem; font-weight: 600; margin-top: 4px;">
+                    📞 Línea de atención
+                </div>
+                <div class="phone-group">
+                    <span class="pill">(+57 601) 3239300</span>
+                    <span class="pill">EXT. 1506 / 1507</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Ingeniería Electrónica - Universidad Distrital Francisco José de Caldas
+    </footer>
+
+</body>
+</html>
